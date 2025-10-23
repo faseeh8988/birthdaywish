@@ -9,20 +9,7 @@
       font-family: 'Poppins', sans-serif;
       background: linear-gradient(to top, #ffecd2, #fcb69f);
       overflow-x: hidden;
-    }
-
-    /* Balloons animation background */
-    .balloon {
-      position: absolute;
-      bottom: -150px;
-      width: 50px;
-      animation: floatUp 10s infinite;
-      z-index: 0;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(-110vh); opacity: 0; }
+      text-align: center;
     }
 
     /* Popup */
@@ -38,43 +25,49 @@
 
     .popup-content {
       background: white;
-      padding: 20px;
-      border-radius: 15px;
+      padding: 30px;
+      border-radius: 20px;
       text-align: center;
       box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-      animation: fadeIn 0.5s ease-in-out;
     }
 
     .popup-content img {
       width: 120px;
-      margin-bottom: 15px;
+      margin-bottom: 20px;
     }
 
     .popup-content input {
-      padding: 10px;
+      padding: 12px;
       border: 2px solid #ff6f61;
-      border-radius: 10px;
-      margin-bottom: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
       width: 80%;
       font-size: 16px;
     }
 
-    .popup-content button {
-      background: #ff6f61;
+    /* Buttons */
+    .btn {
+      background: linear-gradient(45deg,#ff6f61,#ff4081);
       color: white;
       border: none;
-      padding: 10px 20px;
-      border-radius: 10px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 15px;
       cursor: pointer;
-      font-size: 16px;
+      margin-top: 20px;
+      transition: transform 0.2s, background 0.3s;
     }
 
-    @keyframes fadeIn {
-      from {opacity: 0;}
-      to {opacity: 1;}
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(45deg,#ff4081,#ff1c66);
     }
 
-    /* Letter styling */
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Letter */
     #letter {
       display: none;
       margin: 40px auto;
@@ -85,60 +78,44 @@
       box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
       font-size: 18px;
       line-height: 1.8;
-      z-index: 2;
       position: relative;
-      text-align: center;
     }
 
-    #letter h2 {
-      text-align: center;
-      color: #ff6f61;
+    #birthday-gif {
+      width: 150px;
+      margin-bottom: 15px;
     }
 
-    /* Cake + stickers */
+    /* Cake Section */
     #cake-section {
       display: none;
       text-align: center;
-      margin: 40px;
+      margin: 40px auto;
       position: relative;
     }
 
     #cake-section img {
       width: 250px;
-      margin: 20px;
+      margin: 10px;
     }
 
-    #cake-section .left-sticker {
-      position: absolute;
-      left: 15%;
-      bottom: 0;
+    #cake-section .left-sticker, #cake-section .right-sticker {
       width: 120px;
-    }
-
-    #cake-section .right-sticker {
       position: absolute;
-      right: 15%;
       bottom: 0;
-      width: 120px;
     }
 
-    #cake-btn {
-      background: #ff4081;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      font-size: 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-top: 20px;
+    #cake-section .left-sticker { left: 15%; }
+    #cake-section .right-sticker { right: 15%; }
+
+    /* Party GIF */
+    #party-gif {
+      display: none;
+      width: 60%;
+      max-width: 600px;
+      margin: 50px auto;
     }
 
-    /* New GIF above the name */
-    #birthday-gif {
-      width: 150px;
-      margin-bottom: 15px;
-      animation: fadeIn 1s ease-in-out;
-    }
   </style>
 </head>
 <body>
@@ -150,15 +127,13 @@
       <h2>Enter Your Name 🎉</h2>
       <input type="text" id="username" placeholder="Your Name">
       <br>
-      <button onclick="submitName()">Submit</button>
+      <button class="btn" onclick="submitName()">Submit</button>
     </div>
   </div>
 
   <!-- Letter -->
   <div id="letter">
-    <img id="birthday-gif" 
-      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWc0NTgxanBybTFobXJzZHJkb2ZjajBvMXRpbmRwYXFveDRhdXkzdCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/gqumqBGJZTeRZhSIDf/giphy.gif" 
-      alt="Birthday Animation">
+    <img id="birthday-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWc0NTgxanBybTFobXJzZHJkb2ZjajBvMXRpbmRwYXFveDRhdXkzdCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/gqumqBGJZTeRZhSIDf/giphy.gif" alt="Birthday Animation">
     <h2>🎂 Happy Birthday, <span id="name-span"></span> 🎂</h2>
     <p>
       On your special day, I pray that <strong>Allah fulfills all your wishes</strong>, 
@@ -168,20 +143,25 @@
     </p>
     <p>✨ May you shine brighter with every passing year. ✨</p>
     <p style="text-align:right; font-weight:bold;">From Faseeh 💖</p>
-    <button id="cake-btn" onclick="showCake()">Cut the Cake 🎂</button>
+    <button class="btn" id="cake-btn" onclick="showCake()">Cut the Cake 🎂</button>
   </div>
 
-  <!-- Cake -->
+  <!-- Cake Section -->
   <div id="cake-section">
-    <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGllZGJyY2tzZDdhZ3o2eXlibTE3NGF6ZTg3cnUwczV5OTY1ZncwdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/GU0Hy6jvQfgWNtmm22/giphy.gif" alt="Birthday Cake">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2lzaXFsdHdydG1oeGFnZ3locnV3dXZtNXQ0aXk2czN2cGVtbWxkNyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/lzEzZUbSI2ERvCWCo2/giphy.gif" alt="Birthday Cake">
     <img src="https://cdn.cdnstep.com/X9oWe2rklYXpiGMrOWT9/7-1.thumb128.webp" class="left-sticker" alt="Sticker Left">
     <img src="https://cdn.cdnstep.com/X9oWe2rklYXpiGMrOWT9/12-1.thumb128.webp" class="right-sticker" alt="Sticker Right">
+    <br>
+    <button class="btn" id="cut-btn">Cut it 🔪</button>
   </div>
+
+  <!-- Party GIF -->
+  <img id="party-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ21wN3VkeWJmNm9sZXlibWJoYTVqZjUwOWhxdTZ6cGR4d2JiaHczaCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/BxjxCICUcCm63U5weE/giphy.gif" alt="Party Celebration">
 
   <script>
     function submitName() {
-      let name = document.getElementById("username").value;
-      if(name.trim() !== "") {
+      const name = document.getElementById("username").value.trim();
+      if(name) {
         document.getElementById("name-span").innerText = name;
         document.getElementById("popup").style.display = "none";
         document.getElementById("letter").style.display = "block";
@@ -191,8 +171,15 @@
     }
 
     function showCake() {
+      document.getElementById("letter").style.display = "none";
       document.getElementById("cake-section").style.display = "block";
     }
+
+    document.getElementById("cut-btn").addEventListener("click", () => {
+      document.getElementById("cake-section").style.display = "none";
+      const party = document.getElementById("party-gif");
+      party.style.display = "block";
+    });
   </script>
 
 </body>
